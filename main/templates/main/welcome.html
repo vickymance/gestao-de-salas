@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Django + Bootstrap 5.3</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #092c3e 0%, #1c5270 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 80%);
+            pointer-events: none;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+        }
+        .logo-django {
+            font-weight: 800;
+            color: #0c4b33;
+        }
+        [data-bs-theme="dark"] .logo-django {
+            color: #44b78b;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-rocket-takeoff-fill me-2 text-primary fs-3"></i>
+                <span class="fs-4 logo-django">Django</span>
+                <span class="fs-4 fw-light text-secondary ms-1">+ Bootstrap 5.3</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Recursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                        <!-- Theme Toggle Button -->
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-2" id="themeToggler" onclick="toggleTheme()" title="Alternar tema">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                            <span id="themeText">Escuro</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center text-lg-start d-flex align-items-center" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-white">
+                    <span class="badge bg-success mb-3 px-3 py-2 fs-6 rounded-pill">Django 6.1 + Bootstrap 5.3.3</span>
+                    <h1 class="display-3 fw-bold mb-4">Bem-vindo ao seu projeto Django!</h1>
+                    <p class="lead mb-4 opacity-90">Uma base moderna, robusta e responsiva utilizando o melhor do ecossistema Django com a elegância e facilidade do Bootstrap 5.3.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#features" class="btn btn-primary btn-lg px-4 py-3 shadow-lg d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-compass-fill"></i> Explorar Recursos
+                        </a>
+                        <a href="https://docs.djangoproject.com/en/6.1/" target="_blank" class="btn btn-outline-light btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-book"></i> Documentação Django
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block text-center position-relative">
+                    <i class="bi bi-braces-asterisk text-white opacity-10 position-absolute start-0 top-0" style="font-size: 10rem;"></i>
+                    <i class="bi bi-code-slash text-white opacity-25" style="font-size: 15rem;"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-shrink-0 container my-5 py-4">
+        <!-- Section: Features -->
+        <section id="features" class="mb-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-body-emphasis">Recursos Inclusos</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Pronto para produção, rápido para desenvolvimento e 100% responsivo.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card bg-body">
+                        <div class="card-body p-4 text-center">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3 d-inline-block mb-3">
+                                <i class="bi bi-lightning-charge-fill fs-3"></i>
+                            </div>
+                            <h4 class="card-title fw-bold">Django 6.1</h4>
+                            <p class="card-text text-muted">Aproveite a versão mais recente e segura do Django, com suporte nativo a tarefas em segundo plano e renderização parcial de templates.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card bg-body">
+                        <div class="card-body p-4 text-center">
+                            <div class="bg-success bg-opacity-10 text-success rounded-3 p-3 d-inline-block mb-3">
+                                <i class="bi bi-palette-fill fs-3"></i>
+                            </div>
+                            <h4 class="card-title fw-bold">Bootstrap 5.3</h4>
+                            <p class="card-text text-muted">Estilização elegante, utilitários aprimorados e suporte completo a temas claro/escuro nativamente com atributos de dados.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card bg-body">
+                        <div class="card-body p-4 text-center">
+                            <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3 d-inline-block mb-3">
+                                <i class="bi bi-phone-fill fs-3"></i>
+                            </div>
+                            <h4 class="card-title fw-bold">100% Responsivo</h4>
+                            <p class="card-text text-muted">Seu aplicativo funcionará perfeitamente em telas de todos os tamanhos, desde smartphones compactos a monitores ultra-wide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Section: About -->
+        <section id="about" class="row align-items-center py-4">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h3 class="display-6 fw-bold text-body-emphasis mb-3">Tudo pronto para começar!</h3>
+                <p class="text-secondary lead">Este projeto foi configurado com boas práticas para acelerar seu desenvolvimento.</p>
+                <p class="text-muted">A estrutura inclui uma aplicação <code>main</code>, gerenciamento de rotas desacopladas, suporte a arquivos estáticos e uma rota principal limpa configurada no Django.</p>
+                <div class="mt-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                        <span class="text-body-emphasis fw-semibold">Django 6.1 (Versão Mais Recente)</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                        <span class="text-body-emphasis fw-semibold">Bootstrap 5.3 com CDN de alta performance</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                        <span class="text-body-emphasis fw-semibold">Suporte a Tema Escuro Integrado</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-body-secondary p-5 rounded-4 shadow-inner">
+                    <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-terminal-fill text-primary"></i> Guia Rápido de Comandos
+                    </h5>
+                    <pre class="bg-dark text-light p-3 rounded mb-3"><code># Rodar o servidor de desenvolvimento
+python manage.py runserver</code></pre>
+                    <pre class="bg-dark text-light p-3 rounded mb-3"><code># Criar novas migrações
+python manage.py makemigrations</code></pre>
+                    <pre class="bg-dark text-light p-3 rounded mb-0"><code># Aplicar migrações ao banco de dados
+python manage.py migrate</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4 bg-body border-top">
+        <div class="container text-center">
+            <span class="text-muted">&copy; 2026 - Desenvolvido com Django e Bootstrap 5.3. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- JavaScript to toggle Light/Dark Mode in Bootstrap 5.3 -->
+    <script>
+        function toggleTheme() {
+            const htmlTag = document.documentElement;
+            const themeToggler = document.getElementById('themeToggler');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+
+            const currentTheme = htmlTag.getAttribute('data-bs-theme');
+            let newTheme = 'light';
+
+            if (currentTheme === 'light') {
+                newTheme = 'dark';
+                themeIcon.className = 'bi bi-sun-fill';
+                themeText.textContent = 'Claro';
+                themeToggler.classList.replace('btn-outline-secondary', 'btn-outline-warning');
+            } else {
+                newTheme = 'light';
+                themeIcon.className = 'bi bi-moon-stars-fill';
+                themeText.textContent = 'Escuro';
+                themeToggler.classList.replace('btn-outline-warning', 'btn-outline-secondary');
+            }
+
+            htmlTag.setAttribute('data-bs-theme', newTheme);
+        }
+    </script>
+</body>
+</html>
