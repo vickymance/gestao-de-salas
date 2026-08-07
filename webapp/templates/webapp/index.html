@@ -1,0 +1,23 @@
+{% extends 'webapp/base.html' %}
+
+{% block content %}
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="text-center">
+        {% if user.is_authenticated %}
+        <h1 class="display-4 fw-bold text-primary">Olá, {{ user.username }}!</h1>
+        <p class="lead text-muted">Gestão de Salas — você está autenticada.</p>
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-lg mt-3">Sair</button>
+        </form>
+        {% else %}
+        <h1 class="display-4 fw-bold text-primary">Bem-vinda!</h1>
+        <p class="lead text-muted">Gestão de Salas — faça login para continuar.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Entrar</a>
+            <a href="{% url 'cadastro' %}" class="btn btn-outline-primary btn-lg">Cadastrar</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
